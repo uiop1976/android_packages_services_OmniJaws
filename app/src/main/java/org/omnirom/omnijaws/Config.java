@@ -51,6 +51,8 @@ public class Config {
     public static final String PREF_KEY_OWM_KEY = "owm_key";
     public static final String PREF_KEY_PIRATE_WEATHER_KEY = "pirate_weather_key";
     public static final String PREF_KEY_VISUAL_CROSSING_KEY = "visual_crossing_key";
+    public static final String PREF_KEY_QWEATHER_HOST = "qweather_host";
+    public static final String PREF_KEY_QWEATHER_KEY = "qweather_key";
     public static final String PREF_KEY_HISTORY = "history";
     public static final String PREF_KEY_HISTORY_SIZE = "history_size";
     public static final String PREF_KEY_NOTIFY_FORECAST = "notify_forecast";
@@ -75,6 +77,8 @@ public class Config {
                 return new OpenMeteoProvider(context);
             case "4":
                 return new VisualCrossingProvider(context);
+            case "5":
+                return new QWeatherProvider(context);
             default:
                 return new OpenWeatherMapProvider(context);
         }
@@ -96,6 +100,8 @@ public class Config {
                 return "Open-Meteo";
             case "4":
                 return "Visual Crossing";
+            case "5":
+                return "QWeather";
             default:
                 return "OpenWeatherMap";
         }
@@ -330,6 +336,20 @@ public class Config {
                 .getDefaultSharedPreferences(context);
 
         return prefs.getString(PREF_KEY_VISUAL_CROSSING_KEY, null);
+    }
+
+    public static String getQweatherHost(Context context) {
+        SharedPreferences prefs = PreferenceManager
+                .getDefaultSharedPreferences(context);
+
+        return prefs.getString(PREF_KEY_QWEATHER_HOST, null);
+    }
+
+    public static String getQweatherKey(Context context) {
+        SharedPreferences prefs = PreferenceManager
+                .getDefaultSharedPreferences(context);
+
+        return prefs.getString(PREF_KEY_QWEATHER_KEY, null);
     }
 
     public static boolean isHistoryOn(Context context) {

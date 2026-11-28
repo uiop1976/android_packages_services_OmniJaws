@@ -109,6 +109,8 @@ class WeatherSettingsActivity : ComponentActivity(), OmniJawsClient.OmniJawsObse
                         onOwmKeyChanged = { viewModel.setOwmKey(it) },
                         onPirateWeatherKeyChanged = { viewModel.setPirateWeatherKey(it) },
                         onVisualCrossingKeyChanged = { viewModel.setVisualCrossingKey(it) },
+                        onQweatherHostChanged = { viewModel.setQweatherHost(it) },
+                        onQweatherKeyChanged = { viewModel.setQweatherKey(it) },
                         onForecastNotificationChanged = {
                             viewModel.setForecastNotification(it)
                             if (it) requestNotificationPermissionIfNeeded()

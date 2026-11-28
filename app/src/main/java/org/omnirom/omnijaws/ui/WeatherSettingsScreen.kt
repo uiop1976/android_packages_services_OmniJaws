@@ -70,6 +70,8 @@ fun WeatherSettingsScreen(
     onOwmKeyChanged: (String) -> Unit,
     onPirateWeatherKeyChanged: (String) -> Unit,
     onVisualCrossingKeyChanged: (String) -> Unit,
+    onQweatherHostChanged: (String) -> Unit,
+    onQweatherKeyChanged: (String) -> Unit,
     onForecastNotificationChanged: (Boolean) -> Unit,
     onOngoingNotificationChanged: (Boolean) -> Unit,
     onRequestLocationPermission: () -> Unit,
@@ -104,7 +106,8 @@ fun WeatherSettingsScreen(
                                 "1" to stringResource(R.string.omnijaws_provider_metnorway),
                                 "2" to stringResource(R.string.omnijaws_provider_pirate_weather),
                                 "3" to stringResource(R.string.omnijaws_provider_openmeteo),
-                                "4" to stringResource(R.string.omnijaws_provider_visualcrossing)
+                                "4" to stringResource(R.string.omnijaws_provider_visualcrossing),
+                                "5" to stringResource(R.string.omnijaws_provider_qweather)
                             ),
                             value = state.provider,
                             icon = R.drawable.ic_public,
@@ -255,7 +258,7 @@ fun WeatherSettingsScreen(
 
                 // API section is only relevant for providers that require an API key.
                 // MET Norway ("1") and Open-Meteo ("3") do not need one, so the section is hidden.
-                if (state.provider == "0" || state.provider == "2" || state.provider == "4") {
+                if (state.provider == "0" || state.provider == "2" || state.provider == "4" || state.provider == "5") {
                     PreferenceGroup(title = stringResource(R.string.omnijaws_category_api)) {
                         if (state.provider == "0") {
                             item {
@@ -287,11 +290,34 @@ fun WeatherSettingsScreen(
                                 )
                             }
                         }
+                        if (state.provider == "5") {
+                            item {
+                                EditTextPreference(
+                                    title = stringResource(R.string.omnijaws_qweather_host),
+                                    value = state.qweatherHost,
+                                    emptyText = stringResource(R.string.omnijaws_qweather_host_hint),
+                                    onValueChange = onQweatherHostChanged
+                                )
+                            }
+                            item {
+                                EditTextPreference(
+                                    title = stringResource(R.string.omnijaws_qweather_key),
+                                    value = state.qweatherKey,
+                                    emptyText = stringResource(R.string.omnijaws_provider_disabled),
+                                    onValueChange = onQweatherKeyChanged
+                                )
+                            }
+                        }
                         item {
                             PlainNotePreference(text = stringResource(R.string.omnijaws_api_key_note))
                         }
                         item {
-                            HtmlNotePreference(html = stringResource(R.string.omnijaws_api_links_note))
+                            HtmlNotePreference(
+                                html = stringResource(
+                                    if (state.provider == "5") R.string.omnijaws_qweather_api_note
+                                    else R.string.omnijaws_api_links_note
+                                )
+                            )
                         }
                     }
                 }
@@ -307,6 +333,7 @@ private fun providerLabel(value: String): String = when (value) {
     "2" -> stringResource(R.string.omnijaws_provider_pirate_weather)
     "3" -> stringResource(R.string.omnijaws_provider_openmeteo)
     "4" -> stringResource(R.string.omnijaws_provider_visualcrossing)
+    "5" -> stringResource(R.string.omnijaws_provider_qweather)
     else -> value
 }
 

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: crDroid Android Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="omnijaws_provider_qweather">和风天气 (QWeather)</string>
+    <string name="omnijaws_qweather_host">和风天气专属 API Host</string>
+    <string name="omnijaws_qweather_host_hint">例如 xxxxxx.qweatherapi.com</string>
+    <string name="omnijaws_qweather_key">和风天气 API Key</string>
+    <string name="omnijaws_qweather_api_note"><![CDATA[请在 <a href="https://console.qweather.com/">和风天气控制台</a> 获取个人专属 API Host 与 API Key（或 JWT 凭据）。]]></string>
+</resources>

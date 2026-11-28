@@ -12,7 +12,14 @@
     <string name="omnijaws_provider_pirate_weather" translatable="false">Pirate Weather</string>
     <string name="omnijaws_provider_openmeteo" translatable="false">Open-Meteo</string>
     <string name="omnijaws_provider_visualcrossing" translatable="false">Visual Crossing</string>
+    <string name="omnijaws_provider_qweather">QWeather</string>
 
     <!-- Visual Crossing API key preference title -->
     <string name="omnijaws_visual_crossing_key" translatable="false">Visual Crossing API key</string>
+
+    <!-- QWeather API preferences -->
+    <string name="omnijaws_qweather_host">QWeather API Host</string>
+    <string name="omnijaws_qweather_host_hint">e.g. xxxxxx.qweatherapi.com</string>
+    <string name="omnijaws_qweather_key">QWeather API key</string>
+    <string name="omnijaws_qweather_api_note"><![CDATA[Get your dedicated API Host and API Key (or JWT) from the <a href="https://console.qweather.com/">QWeather Console</a>.]]></string>
 </resources>

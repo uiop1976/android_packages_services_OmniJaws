@@ -92,6 +92,8 @@ data class SettingsUiState(
     val owmKey: String = "",
     val pirateWeatherKey: String = "",
     val visualCrossingKey: String = "",
+    val qweatherHost: String = "",
+    val qweatherKey: String = "",
     val forecastNotification: Boolean = false,
     val ongoingNotification: Boolean = false,
     val lastUpdateTime: String = "",
@@ -127,6 +129,8 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
                     owmKey = Config.getOwmKey(ctx) ?: "",
                     pirateWeatherKey = Config.getPirateWeatherKey(ctx) ?: "",
                     visualCrossingKey = Config.getVisualCrossingKey(ctx) ?: "",
+                    qweatherHost = Config.getQweatherHost(ctx) ?: "",
+                    qweatherKey = Config.getQweatherKey(ctx) ?: "",
                     forecastNotification = Config.isForecastNotificationOn(ctx),
                     ongoingNotification = Config.isOngoingNotificationOn(ctx),
                     lastUpdateTime = queryLastUpdate(),
@@ -239,6 +243,22 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(ctx)
         prefs.edit().putString(Config.PREF_KEY_VISUAL_CROSSING_KEY, value).apply()
         _uiState.value = _uiState.value.copy(visualCrossingKey = value)
+        scheduleUpdate()
+    }
+
+    fun setQweatherHost(value: String) {
+        val normalized = org.omnirom.omnijaws.QWeatherProvider.normalizeHost(value) ?: ""
+        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(ctx)
+        prefs.edit().putString(Config.PREF_KEY_QWEATHER_HOST, normalized).apply()
+        _uiState.value = _uiState.value.copy(qweatherHost = normalized)
+        scheduleUpdate()
+    }
+
+    fun setQweatherKey(value: String) {
+        val trimmed = value.trim()
+        val prefs = androidx.preference.PreferenceManager.getDefaultSharedPreferences(ctx)
+        prefs.edit().putString(Config.PREF_KEY_QWEATHER_KEY, trimmed).apply()
+        _uiState.value = _uiState.value.copy(qweatherKey = trimmed)
         scheduleUpdate()
     }
 

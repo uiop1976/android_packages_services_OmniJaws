@@ -23,11 +23,11 @@ import android.util.Log;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 
 import javax.net.ssl.HttpsURLConnection;
 
@@ -48,6 +48,10 @@ public class NetworkUtils {
 
     public static int getLastStatus() {
         return sLastStatus.get();
+    }
+
+    public static void setLastStatus(int status) {
+        sLastStatus.set(status);
     }
 
     public static void resetLastStatus() {
@@ -72,6 +76,10 @@ public class NetworkUtils {
     }
 
     public static HttpURLConnection setupHttpRequest(String urlStr) {
+        return setupHttpRequest(urlStr, null);
+    }
+
+    public static HttpURLConnection setupHttpRequest(String urlStr, Map<String, String> headers) {
         URL url;
         HttpURLConnection urlConnection = null;
         sLastStatus.set(-1);
@@ -83,6 +91,13 @@ public class NetworkUtils {
             urlConnection.setRequestMethod("GET");
             urlConnection.setDoInput(true);
             urlConnection.addRequestProperty("User-Agent", sUserAgent);
+            if (headers != null) {
+                for (Map.Entry<String, String> entry : headers.entrySet()) {
+                    if (entry.getKey() != null && entry.getValue() != null) {
+                        urlConnection.setRequestProperty(entry.getKey(), entry.getValue());
+                    }
+                }
+            }
             urlConnection.connect();
             int code = urlConnection.getResponseCode();
             sLastStatus.set(code);
@@ -99,11 +114,15 @@ public class NetworkUtils {
     }
 
     public static String downloadUrlMemoryAsString(String url) {
+        return downloadUrlMemoryAsString(url, null);
+    }
+
+    public static String downloadUrlMemoryAsString(String url, Map<String, String> headers) {
         if (DEBUG) Log.d(TAG, "download: " + url);
 
         HttpURLConnection urlConnection = null;
         try {
-            urlConnection = setupHttpRequest(url);
+            urlConnection = setupHttpRequest(url, headers);
             if (urlConnection == null) {
                 return null;
             }

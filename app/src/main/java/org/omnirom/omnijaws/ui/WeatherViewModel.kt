@@ -236,6 +236,7 @@ class WeatherViewModel(application: Application) : AndroidViewModel(application)
             "0" -> Config.getOwmKey(context).isNullOrBlank()
             "2" -> Config.getPirateWeatherKey(context).isNullOrBlank()
             "4" -> Config.getVisualCrossingKey(context).isNullOrBlank()
+            "5" -> Config.getQweatherHost(context).isNullOrBlank() || Config.getQweatherKey(context).isNullOrBlank()
             else -> false
         }
     }

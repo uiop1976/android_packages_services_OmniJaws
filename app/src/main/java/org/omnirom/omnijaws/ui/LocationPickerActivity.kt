@@ -51,15 +51,19 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.preference.PreferenceManager
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
+import org.omnirom.omnijaws.Config
 import org.omnirom.omnijaws.NetworkUtils
+import org.omnirom.omnijaws.QWeatherProvider
 import org.omnirom.omnijaws.R
 import org.omnirom.omnijaws.ui.components.OmniJawsIcon
 import org.omnirom.omnijaws.ui.components.OmniJawsTheme
@@ -119,6 +123,7 @@ private fun LocationPickerScreen(
     var query by remember { mutableStateOf("") }
     var isSearching by remember { mutableStateOf(false) }
     val results = remember { mutableStateListOf<LocationItem>() }
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var searchJob by remember { mutableStateOf<Job?>(null) }
 
@@ -145,7 +150,7 @@ private fun LocationPickerScreen(
                                 isSearching = true
                                 searchJob = scope.launch {
                                     delay(500)
-                                    val found = searchLocations(newQuery)
+                                    val found = searchLocations(context, newQuery)
                                     results.clear()
                                     results.addAll(found)
                                     isSearching = false
@@ -209,7 +214,21 @@ private fun LocationPickerScreen(
     }
 }
 
-private suspend fun searchLocations(input: String): List<LocationItem> = withContext(Dispatchers.IO) {
+private suspend fun searchLocations(
+    context: android.content.Context,
+    input: String
+): List<LocationItem> = withContext(Dispatchers.IO) {
+    val provider = PreferenceManager.getDefaultSharedPreferences(context)
+        .getString(Config.PREF_KEY_PROVIDER, "1")
+    if (provider == "5") {
+        val qweatherResults = QWeatherProvider.searchLocations(context, input)
+        if (qweatherResults.isNotEmpty()) {
+            return@withContext qweatherResults.map {
+                LocationItem(it.name, it.extra, it.lat, it.lon)
+            }
+        }
+    }
+
     val results = mutableListOf<LocationItem>()
     try {
         val lang = Locale.getDefault().language
