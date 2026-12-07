@@ -9,4 +9,7 @@
     <string name="omnijaws_qweather_host_hint">例如 xxxxxx.qweatherapi.com</string>
     <string name="omnijaws_qweather_key">和风天气 API Key</string>
     <string name="omnijaws_qweather_api_note"><![CDATA[请在 <a href="https://console.qweather.com/">和风天气控制台</a> 获取个人专属 API Host 与 API Key（或 JWT 凭据）。]]></string>
+    <string name="omnijaws_settings_title">设置</string>
+    <string name="omnijaws_category_appearance">外观</string>
+    <string name="omnijaws_back">返回</string>
 </resources>

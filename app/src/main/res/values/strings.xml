@@ -22,4 +22,7 @@
     <string name="omnijaws_qweather_host_hint">e.g. xxxxxx.qweatherapi.com</string>
     <string name="omnijaws_qweather_key">QWeather API key</string>
     <string name="omnijaws_qweather_api_note"><![CDATA[Get your dedicated API Host and API Key (or JWT) from the <a href="https://console.qweather.com/">QWeather Console</a>.]]></string>
+    <string name="omnijaws_settings_title">Settings</string>
+    <string name="omnijaws_category_appearance">Appearance</string>
+    <string name="omnijaws_back">Back</string>
 </resources>
