@@ -25,4 +25,10 @@
     <string name="omnijaws_settings_title">Settings</string>
     <string name="omnijaws_category_appearance">Appearance</string>
     <string name="omnijaws_back">Back</string>
+
+    <!-- Fallback city name when reverse geocoding yields no locality.
+         Referenced by AbstractWeatherProvider.getWeatherDataLocality() and
+         compared for equality in Config.getSubLocality(), so the value must stay stable.
+         Restored from upstream 9753c3f ("Prepare for moving strings"). -->
+    <string name="omnijaws_city_unkown">Unknown</string>
 </resources>
